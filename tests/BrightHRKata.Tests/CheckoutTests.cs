@@ -6,21 +6,17 @@ namespace CheckoutKata.Tests;
 
 public class CheckoutTest
 {
-    private static Dictionary<string, PricingRule> SimpleRules() => new()
-    {
-    ["A"] = new PricingRule(50),
-    ["B"] = new PricingRule(30),
-    ["C"] = new PricingRule(20),
-    ["D"] = new PricingRule(15),
-    };
+    private static ICheckout NewCheckout()
+        => new Checkout(PricingRuleFactory.GetDefaultRules());
+
 
     //guard tests 
-    
+
     [Fact]
     public void UnknownSku_ThrowsArgumentException()
     {
-        ICheckout co = new Checkout(SimpleRules());
-        Assert.Throws<ArgumentException>(() => co.Scan("Z"));
+        ICheckout checkOut = NewCheckout();
+        Assert.Throws<ArgumentException>(() => checkOut.Scan("Z"));
     }
 
     [Fact]
@@ -32,8 +28,8 @@ public class CheckoutTest
     [Fact]
     public void EmptyBasket_ReturnsZero()
     {
-        ICheckout co = new Checkout(SimpleRules());
-        Assert.Equal(0, co.GetTotalPrice());
+        ICheckout checkOut = NewCheckout();
+        Assert.Equal(0, checkOut.GetTotalPrice());
     }
 
 
@@ -46,7 +42,7 @@ public class CheckoutTest
     {
         
         //arrange
-        ICheckout checkOut = new Checkout(SimpleRules());
+        ICheckout checkOut = NewCheckout();
 
         //act
         checkOut.Scan(sku);
@@ -62,7 +58,7 @@ public class CheckoutTest
         {
             ["B"] = new PricingRule(30, new SpecialPrice(2, 45))
         };
-        ICheckout checkOut = new Checkout(rules);
+        ICheckout checkOut = NewCheckout();
 
         checkOut.Scan("B");
         checkOut.Scan("B");
