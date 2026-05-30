@@ -46,5 +46,27 @@ public class CheckoutTest
 
         Assert.Equal(45, checkOut.GetTotalPrice());
     }
-    
+
+
+    //edge cases 
+
+    [Fact]
+    public void ThreeAs_TriggerSpecialPrice()
+    {
+        // 130 not 150
+    }
+
+    [Fact]
+    public void FourAs_OneSpecialGroupPlusOneUnit()
+    {
+        // 130 + 50 = 180
+    }
+
+    [Fact]
+    public void ScannedOutOfOrder_AppliesSpecial()
+    {
+        //when items get scanned out of order, the groups should still be identified
+
+        // B×2=45, A×1=50 → 95
+    }
 }
