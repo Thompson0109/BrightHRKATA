@@ -7,7 +7,7 @@ public class Checkout : ICheckout
 
     public Checkout(Dictionary<string, PricingRule> pricingRules)
     {
-        _rules = pricingRules;
+        _rules = pricingRules ?? throw new ArgumentNullException(nameof(pricingRules));
     }
 
     public void Scan(string item)
