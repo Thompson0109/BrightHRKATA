@@ -31,5 +31,20 @@ public class CheckoutTest
         //assert
         Assert.Equal(expected, checkOut.GetTotalPrice());
     }
+
+    [Fact]
+    public void TwoBs_TriggersSpecialPrice()
+    {
+        var rules = new Dictionary<string, PricingRule>
+        {
+            ["B"] = new PricingRule(30, new SpecialPrice(2, 45))
+        };
+        ICheckout checkOut = new Checkout(rules);
+
+        checkOut.Scan("B");
+        checkOut.Scan("B");
+
+        Assert.Equal(45, co.GetTotalPrice());
+    }
     
 }
