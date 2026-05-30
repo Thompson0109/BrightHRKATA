@@ -12,6 +12,9 @@ public class Checkout : ICheckout
 
     public void Scan(string item)
     {
+        if (!_rules.ContainsKey(item))
+            throw new ArgumentException($"Unknown SKU: '{item}'", nameof(item));
+
         _items[item] = _items.GetValueOrDefault(item) + 1;
     }
 
