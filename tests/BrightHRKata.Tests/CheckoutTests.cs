@@ -44,7 +44,7 @@ public class CheckoutTest
         checkOut.Scan("B");
         checkOut.Scan("B");
 
-        Assert.Equal(45, co.GetTotalPrice());
+        Assert.Equal(45, checkOut.GetTotalPrice());
     }
     
 }

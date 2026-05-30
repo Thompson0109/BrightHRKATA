@@ -19,7 +19,25 @@ public class Checkout : ICheckout
     {
         int total = 0;
         foreach (var (sku, count) in _items)
-            total += count * _rules[sku].UnitPrice;
-        return total;
+        {
+            var rule = _rules[sku];
+
+            if (rule.Special is not null)
+            {
+                //dynamic based on calculated group vals and remainders
+                int groups    = count / rule.Special.Quantity;
+                int remainder = count % rule.Special.Quantity;
+
+                //adds the group price + remainders unit price
+                total += (groups * rule.Special.Price) + (remainder * rule.UnitPrice);
+            }
+            else
+            {
+                //if no groups foudn then add cost of units
+                total += count * rule.UnitPrice;
+            }
+        }
+
+     return total;
     }
 }
