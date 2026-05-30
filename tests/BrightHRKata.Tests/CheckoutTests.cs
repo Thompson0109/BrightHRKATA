@@ -6,17 +6,24 @@ namespace CheckoutKata.Tests;
 
 public class CheckoutTest
 {
-    [Fact]
-    public void SingleItem_ReturnsUnitPrice()
+    [Theory]
+    [InlineData("A", 50)]
+    [InlineData("B", 30)]
+    [InlineData("C", 20)]
+    [InlineData("D", 15)]
+    public void SingleItem_ReturnsUnitPrice(string sku, int expected)
     {
         // Arrange 
-        var rules  = new Dictionary<string,int> {["A"] = 50};
+            var rules = new Dictionary<string, int>
+        { ["A"]=50, ["B"]=30, ["C"]=20, ["D"]=15 };
+
         ICheckout checkOut = new Checkout(rules);
 
         //act
-        checkOut.Scan("A");
+        checkOut.Scan(sku);
         
         //assert
-        Assert.Equal(50, checkOut.GetTotalPrice());
+        Assert.Equal(expected, checkOut.GetTotalPrice());
     }
+    
 }
