@@ -6,6 +6,14 @@ namespace CheckoutKata.Tests;
 
 public class CheckoutTest
 {
+    private static Dictionary<string, PricingRule> SimpleRules() => new()
+    {
+    ["A"] = new PricingRule(50),
+    ["B"] = new PricingRule(30),
+    ["C"] = new PricingRule(20),
+    ["D"] = new PricingRule(15),
+    };
+
     [Theory]
     [InlineData("A", 50)]
     [InlineData("B", 30)]
@@ -13,11 +21,9 @@ public class CheckoutTest
     [InlineData("D", 15)]
     public void SingleItem_ReturnsUnitPrice(string sku, int expected)
     {
-        // Arrange 
-            var rules = new Dictionary<string, int>
-        { ["A"]=50, ["B"]=30, ["C"]=20, ["D"]=15 };
-
-        ICheckout checkOut = new Checkout(rules);
+        
+        //arrange
+        ICheckout checkOut = new Checkout(SimpleRules());
 
         //act
         checkOut.Scan(sku);

@@ -2,14 +2,12 @@ namespace CheckoutKata;
 
 public class Checkout : ICheckout
 {
-
-    //acting as our mock data respositaries
-    private readonly Dictionary<string, int> _rules; 
+    private readonly Dictionary<string, PricingRule> _rules; 
     private readonly Dictionary<string, int> _items = new();
 
-    public Checkout(Dictionary<string, int> pricingRules)
+    public Checkout(Dictionary<string, PricingRule> pricingRules)
     {
-        _rules = pricingRules; 
+        _rules = pricingRules;
     }
 
     public void Scan(string item)
@@ -19,15 +17,9 @@ public class Checkout : ICheckout
 
     public int GetTotalPrice()
     {
-        int total = 0; 
-        foreach (var (sku,count) in _items)
-            total += count * _rules[sku];
+        int total = 0;
+        foreach (var (sku, count) in _items)
+            total += count * _rules[sku].UnitPrice;
         return total;
     }
-
-    // Checkout ctor with injected pricing rules
-
-    //Scan Methods. 
-
-    //GetTotalPrice
 }
