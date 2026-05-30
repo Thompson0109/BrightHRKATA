@@ -14,6 +14,29 @@ public class CheckoutTest
     ["D"] = new PricingRule(15),
     };
 
+    //guard tests 
+    
+    [Fact]
+    public void UnknownSku_ThrowsArgumentException()
+    {
+        ICheckout co = new Checkout(SimpleRules());
+        Assert.Throws<ArgumentException>(() => co.Scan("Z"));
+    }
+
+    [Fact]
+    public void NullRules_ThrowsOnConstruction()
+    {
+        Assert.Throws<ArgumentNullException>(() => new Checkout(null!));
+    }
+
+    [Fact]
+    public void EmptyBasket_ReturnsZero()
+    {
+        ICheckout co = new Checkout(SimpleRules());
+        Assert.Equal(0, co.GetTotalPrice());
+    }
+
+
     [Theory]
     [InlineData("A", 50)]
     [InlineData("B", 30)]
@@ -70,3 +93,5 @@ public class CheckoutTest
         // B×2=45, A×1=50 → 95
     }
 }
+
+
