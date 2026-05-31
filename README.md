@@ -18,26 +18,23 @@ dotnet test
 ## Key Design Decisions
 **Pricing rules are injected via the constructor**
 
-**PricingRuleFactory is the single source of truth**
+**PricingRuleFactory allows for a single source of truth for sku data**
 
 
-**Fail fast on unknown SKUs**
+**Fail gaurds added for unknown SKUs**
 
 
 ## What I Would Add Next
 
-I wanted to keep this KATA short and brief. Which meant I had to leave out some features. 
+I wanted to keep this KATA short and brief. Which meant I had to leave out some areas. 
 
-The following points are what I would add (in order) if I were to continue 
+The following points are what I would add (in order) if I were to continue. 
 
-- Finish implementing the unit tests for the edge cases. 
+- Finish implementing the unit tests for edge cases. 
 
-- take the time to add better comments and summaries. 
+- Take the time to add better comments and summaries. 
 
 - Add a Reset() method on Checkout so that the same instance of the service can be reused across other transations 
 
 
-
-
-
-Thank you for your considerationa and time reviewing this Kata.
+Thank you for taking the time to review this kata. I appreciate your consideration and welcome any feedback.
